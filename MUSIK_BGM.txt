@@ -1,0 +1,8 @@
+Daftar musik yang dipakai di game Operasi Bersih
+
+1. BGM Investigasi
+   - Jenis: Musik latar orisinal berbasis synth browser.
+   - Sumber: Dibuat langsung di dalam kode game menggunakan Web Audio API pada file app.js.
+   - File audio eksternal: Tidak ada.
+   - Lisensi/copyright: Tidak memakai musik pihak ketiga, tidak mengunduh aset audio dari internet, dan tidak mengambil lagu dari platform lain.
+   - Catatan: Nada dibuat secara prosedural saat pemain mengaktifkan opsi "BGM investigasi" di menu Pengaturan.
