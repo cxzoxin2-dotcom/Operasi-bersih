@@ -552,7 +552,8 @@ const DEFAULT_STATE = {
   settings: {
     contrast: false,
     reduceMotion: false,
-    sound: false
+    sound: false,
+    bgm: false
   }
 };
 
@@ -560,6 +561,9 @@ const app = document.getElementById("app");
 const toastEl = document.getElementById("toast");
 let toastTimer = null;
 let storageAvailable = true;
+let musicContext = null;
+let musicNodes = [];
+let musicTimer = null;
 
 if (new URLSearchParams(window.location.search).has("fresh")) {
   clearStoredState();
@@ -652,6 +656,7 @@ function escapeHtml(value) {
 function applySettings() {
   document.body.classList.toggle("contrast", state.settings.contrast);
   document.body.classList.toggle("reduce-motion", state.settings.reduceMotion);
+  if (!state.settings.bgm) stopBgm();
 }
 
 function showToast(message) {
@@ -659,6 +664,48 @@ function showToast(message) {
   toastEl.classList.add("show");
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 2800);
+}
+
+function startBgm() {
+  if (!state.settings.bgm || musicContext) return;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    const context = new AudioContextClass();
+    const master = context.createGain();
+    master.gain.value = 0.035;
+    master.connect(context.destination);
+    const notes = [110, 146.83, 164.81, 196, 220, 246.94];
+    let step = 0;
+    [110, 165, 220].forEach((frequency, index) => {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = index === 0 ? "triangle" : "sine";
+      oscillator.frequency.value = frequency;
+      gain.gain.value = index === 0 ? 0.55 : 0.22;
+      oscillator.connect(gain);
+      gain.connect(master);
+      oscillator.start();
+      musicNodes.push(oscillator);
+    });
+    musicTimer = window.setInterval(() => {
+      step = (step + 1) % notes.length;
+      musicNodes.forEach((node, index) => {
+        node.frequency.setTargetAtTime(notes[(step + index * 2) % notes.length], context.currentTime, 0.08);
+      });
+    }, 900);
+    musicContext = context;
+  } catch (error) {
+    state.settings.bgm = false;
+  }
+}
+
+function stopBgm() {
+  window.clearInterval(musicTimer);
+  musicTimer = null;
+  musicNodes.forEach((node) => node.stop());
+  musicNodes = [];
+  if (musicContext) musicContext.close();
+  musicContext = null;
 }
 
 function playTone(kind) {
@@ -1232,6 +1279,7 @@ function renderSettings() {
         ${settingRow("contrast", "Kontras tinggi", "Membuat garis dan warna status lebih tegas.")}
         ${settingRow("reduceMotion", "Kurangi animasi", "Mematikan transisi kecil pada tombol dan panel.")}
         ${settingRow("sound", "Suara sistem", "Mengaktifkan nada pendek saat bukti atau temuan berhasil.")}
+        ${settingRow("bgm", "BGM investigasi", "Musik latar orisinal dari synth browser, bebas copyright dan pelan.")}
       </div>
     </section>
   `);
@@ -1445,6 +1493,7 @@ app.addEventListener("click", (event) => {
   if (!target) return;
   const action = target.dataset.action;
   const current = getCurrentCase();
+  if (action !== "toggle-setting") startBgm();
 
   if (action === "go-menu") return go("menu", null);
   if (action === "case-select" || action === "continue") return go("caseSelect", state.currentCaseId);
@@ -1462,6 +1511,7 @@ app.addEventListener("click", (event) => {
   if (action === "toggle-setting") {
     const key = target.dataset.setting;
     state.settings[key] = !state.settings[key];
+    if (key === "bgm") state.settings.bgm ? startBgm() : stopBgm();
     saveState();
     return render();
   }

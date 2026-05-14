@@ -1056,3 +1056,38 @@ h3 {
     width: 100%;
   }
 }
+
+body:not(.reduce-motion) .casefile-art:before {
+  animation: floatCase 5.5s ease-in-out infinite;
+}
+
+body:not(.reduce-motion) .magnifier {
+  animation: scanLens 4.8s ease-in-out infinite;
+}
+
+body:not(.reduce-motion) .case-card,
+body:not(.reduce-motion) .panel,
+body:not(.reduce-motion) .scene-stage,
+body:not(.reduce-motion) .result-panel {
+  animation: riseIn .35s ease both;
+}
+
+body:not(.reduce-motion) .hotspot:not(.found) {
+  animation: cluePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes floatCase {
+  50% { transform: rotate(-2deg) translateY(-8px); }
+}
+
+@keyframes scanLens {
+  50% { transform: translate(16px, -10px) rotate(-3deg); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes cluePulse {
+  50% { box-shadow: 0 0 0 8px rgba(223, 168, 50, .18); }
+}
