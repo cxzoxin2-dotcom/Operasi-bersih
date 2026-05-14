@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+  <title id="title">Proyek Jalan Kota</title>
+  <desc id="desc">Lokasi proyek jalan dengan alat ukur, aspal, papan proyek, dan dokumen lapangan yang menjadi petunjuk investigasi.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dfeeee"/>
+      <stop offset="1" stop-color="#f4edd9"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#565b5d"/>
+      <stop offset="1" stop-color="#232829"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#16191a" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="600" fill="url(#sky)"/>
+  <path d="M0 390c145-48 292-52 458-36 174 17 356 3 542-59v305H0z" fill="url(#road)"/>
+  <path d="M0 344c142-45 309-42 466-31 178 13 359 0 534-64v63c-176 63-358 77-535 63-158-12-326-13-465 35z" fill="#9fb583"/>
+  <path d="M120 471c125-26 255-25 390-12M584 439c90-9 183-24 284-55" stroke="#f6d56d" stroke-width="13" stroke-linecap="round" stroke-dasharray="76 58" opacity=".88"/>
+  <rect x="80" y="103" width="245" height="154" rx="8" fill="#ffffff" stroke="#354d4e" stroke-width="7" filter="url(#shadow)"/>
+  <rect x="103" y="128" width="196" height="37" fill="#c7463b"/>
+  <path d="M119 186h155M119 214h112" stroke="#354d4e" stroke-width="9" stroke-linecap="round"/>
+  <rect x="190" y="164" width="84" height="62" rx="4" fill="#e9e0c8" stroke="#8a6f39" stroke-width="4" transform="rotate(-7 232 195)"/>
+  <path d="M207 186h43M207 203h34" stroke="#665033" stroke-width="5" stroke-linecap="round"/>
+  <rect x="388" y="172" width="190" height="82" rx="8" fill="#f2c14e" stroke="#644d28" stroke-width="6" filter="url(#shadow)"/>
+  <path d="M418 212h132M418 233h82" stroke="#4a4034" stroke-width="7" stroke-linecap="round"/>
+  <rect x="437" y="214" width="54" height="34" rx="4" fill="#c64c3f" transform="rotate(4 464 231)"/>
+  <circle cx="778" cy="162" r="39" fill="#d0473a"/>
+  <rect x="729" y="196" width="99" height="144" rx="8" fill="#d0473a"/>
+  <path d="M757 220h45M752 248h54" stroke="#fff0c8" stroke-width="7" stroke-linecap="round"/>
+  <rect x="737" y="239" width="124" height="78" rx="5" fill="#f7efd8" stroke="#5a676b" stroke-width="5" transform="rotate(5 799 278)"/>
+  <path d="M762 262h71M762 282h50" stroke="#485255" stroke-width="5" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <path d="M510 420l64-36 68 38-63 40z" fill="#33383a"/>
+    <path d="M531 425l40-22 42 22-38 24z" fill="#6f7777"/>
+  </g>
+  <rect x="288" y="485" width="116" height="47" rx="5" fill="#e9e0c8" stroke="#5b594d" stroke-width="5" transform="rotate(-4 346 508)"/>
+  <path d="M309 504h70M309 519h49" stroke="#55483a" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(82 460)">
+    <path d="M0 95h96L73 0H25z" fill="#db6b2f"/>
+    <path d="M25 0h48l8 31H17zM13 49h70l10 38H3z" fill="#fff0c8" opacity=".8"/>
+  </g>
+  <g transform="translate(875 422)">
+    <path d="M0 116h96L73 0H25z" fill="#db6b2f"/>
+    <path d="M25 0h48l8 31H17zM13 49h70l10 38H3z" fill="#fff0c8" opacity=".8"/>
+  </g>
+</svg>

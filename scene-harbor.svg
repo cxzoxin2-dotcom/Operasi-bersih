@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+  <title id="title">Kantor Perizinan Pelabuhan</title>
+  <desc id="desc">Ruang arsip pelabuhan dengan kontainer, layar CCTV, meja izin, dan bukti administrasi yang tersebar.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7f0ee"/>
+      <stop offset="1" stop-color="#d9dfc9"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2d7778"/>
+      <stop offset="1" stop-color="#3aa7a0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#102626" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="600" fill="url(#bg)"/>
+  <rect y="404" width="1000" height="196" fill="url(#water)"/>
+  <path d="M0 430c105 24 211 24 318 0s214-24 321 0 223 24 361-5" stroke="#bfe5de" stroke-width="12" fill="none" opacity=".6"/>
+  <rect x="35" y="88" width="278" height="198" rx="8" fill="#2e4248" filter="url(#shadow)"/>
+  <rect x="58" y="113" width="232" height="141" rx="5" fill="#a9d6ce"/>
+  <path d="M76 140h88v74H76zM181 140h87v74h-87z" fill="#6fa39d"/>
+  <path d="M90 191l36-30 33 28M194 187l26-23 31 28" stroke="#1f4f53" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <circle cx="235" cy="230" r="8" fill="#eec94f"/>
+  <rect x="380" y="92" width="270" height="270" rx="9" fill="#7a5036" filter="url(#shadow)"/>
+  <rect x="412" y="125" width="206" height="56" rx="4" fill="#e7dec7"/>
+  <rect x="412" y="204" width="206" height="56" rx="4" fill="#e7dec7"/>
+  <rect x="412" y="282" width="206" height="48" rx="4" fill="#e7dec7"/>
+  <rect x="640" y="198" width="105" height="74" rx="4" fill="#f4efd8" stroke="#475c60" stroke-width="5" transform="rotate(-4 692 235)"/>
+  <path d="M662 219h56M662 238h45M662 256h49" stroke="#4e5d61" stroke-width="5" stroke-linecap="round"/>
+  <rect x="740" y="332" width="205" height="88" rx="8" fill="#d9553f" stroke="#7a271e" stroke-width="6" filter="url(#shadow)"/>
+  <path d="M759 360h168M759 392h168" stroke="#8b2c23" stroke-width="8"/>
+  <rect x="799" y="407" width="70" height="55" rx="5" fill="#e6dfc6" stroke="#4d6466" stroke-width="5" transform="rotate(8 834 435)"/>
+  <path d="M818 430h34M818 446h24" stroke="#4d6466" stroke-width="4" stroke-linecap="round"/>
+  <rect x="286" y="254" width="144" height="90" rx="4" fill="#e9dfc5" stroke="#4c6769" stroke-width="5" transform="rotate(-8 358 299)"/>
+  <path d="M310 281h84M310 303h64M310 324h74" stroke="#4c6769" stroke-width="5" stroke-linecap="round"/>
+  <rect x="405" y="372" width="142" height="76" rx="6" fill="#efe2c2" stroke="#9f4a3d" stroke-width="5"/>
+  <path d="M424 397h88M424 419h61" stroke="#6b4b39" stroke-width="5" stroke-linecap="round"/>
+  <path d="M425 372l51 44 51-44" stroke="#9f4a3d" stroke-width="5" fill="none"/>
+  <rect x="752" y="102" width="155" height="180" rx="8" fill="#326d74" filter="url(#shadow)"/>
+  <rect x="770" y="126" width="119" height="39" fill="#e75a3d"/>
+  <rect x="770" y="178" width="119" height="39" fill="#f0b341"/>
+  <rect x="770" y="230" width="119" height="33" fill="#55a78d"/>
+  <path d="M330 484h340" stroke="#294f53" stroke-width="22" stroke-linecap="round"/>
+  <path d="M412 404l-90 86M586 404l88 86" stroke="#294f53" stroke-width="14" stroke-linecap="round"/>
+</svg>
